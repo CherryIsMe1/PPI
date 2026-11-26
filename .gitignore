@@ -38,3 +38,8 @@ staticfiles/
 *.swo
 .DS_Store
 Thumbs.db
+
+# Dokumenty pomocnicze
+*poradnik*
+*sciaga*
+
