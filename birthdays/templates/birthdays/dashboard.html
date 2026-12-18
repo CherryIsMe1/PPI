@@ -97,7 +97,7 @@
   <div class="col-sm-6 col-lg-3">
     <div class="card border-0 shadow-sm card-hover h-100">
       <div class="card-body d-flex align-items-center gap-3">
-        <div class="stat-icon-circle bg-primary bg-opacity-10 omi-cyan-text fs-3">
+        <div class="stat-icon-circle bg-primary bg-opacity-10 text-accent-cyan fs-3">
           <i class="bi bi-calendar-event-fill"></i>
         </div>
         <div>
@@ -115,9 +115,9 @@
     <div class="card border-0 shadow-sm h-100">
       <div class="card-header bg-white py-3 border-0 d-flex justify-content-between align-items-center">
         <h2 class="h6 fw-bold mb-0 text-white">
-          <i class="bi bi-hourglass-split omi-purple-text me-1"></i> Najbliższe urodziny (kolejne 7 dni)
+          <i class="bi bi-hourglass-split text-accent-purple me-1"></i> Najbliższe urodziny (kolejne 7 dni)
         </h2>
-        <span class="badge badge-cyber-pill">{{ upcoming_7_days|length }}</span>
+        <span class="badge badge-app-pill">{{ upcoming_7_days|length }}</span>
       </div>
       <div class="card-body pt-0">
         {% if upcoming_7_days %}
@@ -140,7 +140,7 @@
           </div>
         {% else %}
           <div class="text-center py-5 text-muted">
-            <i class="bi bi-emoji-smile fs-1 d-block mb-2 omi-purple-text opacity-50"></i>
+            <i class="bi bi-emoji-smile fs-1 d-block mb-2 text-accent-purple opacity-50"></i>
             Brak urodzin w ciągu najbliższego tygodnia.
           </div>
         {% endif %}
@@ -153,9 +153,9 @@
     <div class="card border-0 shadow-sm h-100">
       <div class="card-header py-3 border-0 d-flex justify-content-between align-items-center">
         <h2 class="h6 fw-bold mb-0 text-white">
-          <i class="bi bi-calendar-event omi-cyan-text me-1"></i> W ciągu 30 dni
+          <i class="bi bi-calendar-event text-accent-cyan me-1"></i> W ciągu 30 dni
         </h2>
-        <a href="{% url 'birthdays:friend_list' %}" class="small text-decoration-none omi-cyan-text fw-semibold">
+        <a href="{% url 'birthdays:friend_list' %}" class="small text-decoration-none text-accent-cyan fw-semibold">
           Zobacz wszystkich &rarr;
         </a>
       </div>
@@ -172,7 +172,7 @@
                   {{ friend.birth_date|date:"d.m" }} &bull; Skończy {{ friend.upcoming_age }} lat
                 </div>
               </div>
-              <span class="badge badge-cyber-pill px-3 py-2">
+              <span class="badge badge-app-pill px-3 py-2">
                 za {{ friend.days_until_birthday }} dni
               </span>
             </div>
@@ -180,7 +180,7 @@
           </div>
         {% else %}
           <div class="text-center py-5 text-muted">
-            <i class="bi bi-calendar-x fs-1 d-block mb-2 omi-cyan-text opacity-50"></i>
+            <i class="bi bi-calendar-x fs-1 d-block mb-2 text-accent-cyan opacity-50"></i>
             Brak nadchodzących urodzin w najbliższym miesiącu.
           </div>
         {% endif %}
@@ -194,7 +194,7 @@
   <div class="card-header py-3 border-0 d-flex flex-wrap justify-content-between align-items-center gap-2">
     <div>
       <h2 class="h5 fw-bold mb-0 text-white">
-        <i class="bi bi-calendar-check-fill omi-cyan-text me-2"></i>Zaplanowane wydarzenia i imprezy
+        <i class="bi bi-calendar-check-fill text-accent-cyan me-2"></i>Zaplanowane wydarzenia i imprezy
       </h2>
       <p class="text-muted small mb-0">Twoje najbliższe spotkania okolicznościowe i zrzutki na prezenty.</p>
     </div>
@@ -202,7 +202,7 @@
       <a href="{% url 'birthdays:event_list' %}" class="btn btn-outline-secondary btn-sm">
         Zobacz wszystkie ({{ events_count }})
       </a>
-      <a href="{% url 'birthdays:event_create' %}" class="btn btn-cyber-add btn-sm fw-bold px-3">
+      <a href="{% url 'birthdays:event_create' %}" class="btn btn-app-add btn-sm fw-bold px-3">
         <i class="bi bi-plus-circle me-1"></i> Zaplanuj nowe
       </a>
     </div>
@@ -213,9 +213,9 @@
       <div class="row g-3">
         {% for event in upcoming_events %}
         <div class="col-md-6 col-lg-3">
-          <div class="p-3 rounded-3 h-100 d-flex flex-column" style="background: var(--cyber-card-inner); border: 1px solid var(--omi-border);">
+          <div class="p-3 rounded-3 h-100 d-flex flex-column" style="background: var(--app-card-inner); border: 1px solid var(--app-border);">
             <div class="d-flex justify-content-between align-items-center mb-2">
-              <span class="badge badge-cyber-pill small" style="font-size: 0.72rem;">
+              <span class="badge badge-app-pill small" style="font-size: 0.72rem;">
                 {{ event.get_event_type_display }}
               </span>
               {% if event.is_today %}
@@ -234,13 +234,13 @@
             </h3>
 
             <div class="small text-muted mb-1">
-              <i class="bi bi-calendar3 omi-cyan-text me-1"></i>{{ event.date|date:"d.m.Y" }}
+              <i class="bi bi-calendar3 text-accent-cyan me-1"></i>{{ event.date|date:"d.m.Y" }}
               {% if event.time %}&bull; {{ event.time|time:"H:i" }}{% endif %}
             </div>
 
             {% if event.location %}
               <div class="small text-muted mb-2 text-truncate">
-                <i class="bi bi-geo-alt omi-purple-text me-1"></i>{{ event.location }}
+                <i class="bi bi-geo-alt text-accent-purple me-1"></i>{{ event.location }}
               </div>
             {% endif %}
 
@@ -252,7 +252,7 @@
               {% else %}
                 <span></span>
               {% endif %}
-              <a href="{% url 'birthdays:event_detail' event.pk %}" class="small omi-cyan-text text-decoration-none fw-semibold">
+              <a href="{% url 'birthdays:event_detail' event.pk %}" class="small text-accent-cyan text-decoration-none fw-semibold">
                 Szczegóły &rarr;
               </a>
             </div>
@@ -262,7 +262,7 @@
       </div>
     {% else %}
       <div class="text-center py-4 text-muted">
-        <i class="bi bi-calendar-plus fs-1 d-block mb-2 omi-cyan-text opacity-50"></i>
+        <i class="bi bi-calendar-plus fs-1 d-block mb-2 text-accent-cyan opacity-50"></i>
         Brak zaplanowanych imprez. Kliknij <strong>„Zaplanuj nowe”</strong>, aby utworzyć imprezę urodzinową lub zrzutkę!
       </div>
     {% endif %}

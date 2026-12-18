@@ -1,50 +1,50 @@
 /* ==========================================================================
    GŁÓWNY ARKUSZ STYLÓW (CSS) - UrodzinkiApp
-   Paleta: Ciemny motyw Cyber (odcienie granatu, błękit cyjan i fiolet)
+   Paleta: Ciemny motyw aplikacji (odcienie granatu, błękit cyjan i fiolet)
    ========================================================================== */
 
 :root {
   /* Kolory tła aplikacji */
-  --cyber-bg: #070b10;
-  --cyber-bg-surface: #0c131c;
-  --cyber-card: #101924;
-  --cyber-card-hover: #152232;
-  --cyber-card-inner: #0b1118;
+  --app-bg: #070b10;
+  --app-bg-surface: #0c131c;
+  --app-card: #101924;
+  --app-card-hover: #152232;
+  --app-card-inner: #0b1118;
 
   /* Akcenty zielone (sukces, potwierdzenia, statusy) */
-  --omi-green-dark: #0f261c;
-  --omi-green: #1a4a32;
-  --omi-green-accent: #2e7d56;
-  --omi-green-glow: #22c55e;
+  --accent-green-dark: #0f261c;
+  --accent-green: #1a4a32;
+  --accent-green-light: #2e7d56;
+  --accent-green-bright: #22c55e;
 
   /* Akcenty cyjanowe / błękitne (główne linki, aktywne elementy, obramowania) */
-  --omi-cyan: #00f0ff;
-  --omi-cyan-dim: #0284c7;
-  --omi-cyan-glow: rgba(0, 240, 255, 0.45);
-  --omi-cyan-soft: rgba(0, 240, 255, 0.12);
+  --accent-cyan: #00f0ff;
+  --accent-cyan-dim: #0284c7;
+  --accent-cyan-glow: rgba(0, 240, 255, 0.45);
+  --accent-cyan-soft: rgba(0, 240, 255, 0.12);
 
   /* Akcenty fioletowe (solenizanci, ankiety, wyróżnienia) */
-  --omi-purple: #a855f7;
-  --omi-purple-deep: #7e22ce;
-  --omi-purple-glow: rgba(168, 85, 247, 0.45);
-  --omi-purple-soft: rgba(168, 85, 247, 0.15);
+  --accent-purple: #a855f7;
+  --accent-purple-deep: #7e22ce;
+  --accent-purple-glow: rgba(168, 85, 247, 0.45);
+  --accent-purple-soft: rgba(168, 85, 247, 0.15);
 
   /* Statusy ostrzeżeń, błędów i obramowania */
-  --omi-red-cyber: #ff2a6d;
-  --omi-yellow-cyber: #ffe600;
-  --omi-border: #1a2a3b;
-  --omi-border-highlight: #28445f;
+  --accent-red: #ff2a6d;
+  --accent-yellow: #ffe600;
+  --app-border: #1a2a3b;
+  --app-border-highlight: #28445f;
 
   /* Kolory typografii i tekstów */
-  --cyber-text: #e2e8f0;
-  --cyber-text-muted: #849cb5;
-  --cyber-text-dim: #50657b;
+  --app-text: #e2e8f0;
+  --app-text-muted: #849cb5;
+  --app-text-dim: #50657b;
 }
 
 /* Base Body & Layout */
-body.cyber-body {
+body.app-body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background-color: var(--cyber-bg);
+  background-color: var(--app-bg);
   background-image: 
     radial-gradient(ellipse 60% 40% at 50% -10%, rgba(0, 240, 255, 0.12), transparent),
     radial-gradient(ellipse 40% 30% at 85% 80%, rgba(168, 85, 247, 0.08), transparent),
@@ -52,11 +52,11 @@ body.cyber-body {
     linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
   background-attachment: fixed;
-  color: var(--cyber-text);
+  color: var(--app-text);
   min-height: 100vh;
 }
 
-h1, h2, h3, h4, h5, h6, .cyber-brand-text {
+h1, h2, h3, h4, h5, h6, .brand-text {
   font-family: 'Chakra Petch', sans-serif;
   letter-spacing: 0.5px;
   color: #ffffff;
@@ -68,73 +68,73 @@ h1, h2, h3, h4, h5, h6, .cyber-brand-text {
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--cyber-bg);
+  background: var(--app-bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--omi-green);
+  background: var(--accent-green);
   border-radius: 4px;
-  border: 1px solid var(--omi-border);
+  border: 1px solid var(--app-border);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--omi-cyan);
+  background: var(--accent-cyan);
 }
 
 /* ==========================================================================
    PASEK NAWIGACJI (NAVBAR)
    ========================================================================== */
-.cyber-navbar {
+.app-navbar {
   background: rgba(12, 19, 28, 0.88) !important;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-bottom: 2px solid var(--omi-green-accent);
+  border-bottom: 2px solid var(--accent-green-light);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7), 0 2px 10px rgba(0, 240, 255, 0.15);
 }
 
-.omi-brand-icon {
-  color: var(--omi-cyan);
-  filter: drop-shadow(0 0 8px var(--omi-cyan-glow));
+.brand-icon {
+  color: var(--accent-cyan);
+  filter: drop-shadow(0 0 8px var(--accent-cyan-glow));
 }
 
-.cyber-brand-text {
+.brand-text {
   font-size: 1.35rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 1px;
 }
 
-.omi-cyan-text {
-  color: var(--omi-cyan) !important;
-  text-shadow: 0 0 10px var(--omi-cyan-glow);
+.text-accent-cyan {
+  color: var(--accent-cyan) !important;
+  text-shadow: 0 0 10px var(--accent-cyan-glow);
 }
 
-.omi-purple-text {
-  color: var(--omi-purple) !important;
-  text-shadow: 0 0 10px var(--omi-purple-glow);
+.text-accent-purple {
+  color: var(--accent-purple) !important;
+  text-shadow: 0 0 10px var(--accent-purple-glow);
 }
 
-.cyber-navbar .nav-link {
-  color: var(--cyber-text-muted) !important;
+.app-navbar .nav-link {
+  color: var(--app-text-muted) !important;
   font-weight: 500;
   transition: all 0.2s ease;
   padding: 0.5rem 1rem !important;
   position: relative;
 }
 
-.cyber-navbar .nav-link:hover {
-  color: var(--omi-cyan) !important;
-  text-shadow: 0 0 8px var(--omi-cyan-glow);
+.app-navbar .nav-link:hover {
+  color: var(--accent-cyan) !important;
+  text-shadow: 0 0 8px var(--accent-cyan-glow);
 }
 
-.cyber-navbar .nav-link.active {
+.app-navbar .nav-link.active {
   color: #ffffff !important;
   background: rgba(0, 240, 255, 0.1);
-  border-bottom: 2px solid var(--omi-cyan);
+  border-bottom: 2px solid var(--accent-cyan);
   border-radius: 4px 4px 0 0;
-  text-shadow: 0 0 8px var(--omi-cyan-glow);
+  text-shadow: 0 0 8px var(--accent-cyan-glow);
 }
 
 /* Przycisk dodawania w pasku nawigacji */
-.cyber-navbar .btn {
+.app-navbar .btn {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -147,10 +147,10 @@ h1, h2, h3, h4, h5, h6, .cyber-brand-text {
   padding-bottom: 0 !important;
 }
 
-.btn-cyber-add {
-  background: linear-gradient(135deg, var(--omi-green-accent), var(--omi-green));
+.btn-app-add {
+  background: linear-gradient(135deg, var(--accent-green-light), var(--accent-green));
   color: #ffffff !important;
-  border: 1px solid var(--omi-cyan);
+  border: 1px solid var(--accent-cyan);
   border-radius: 6px;
   box-shadow: 0 0 12px rgba(0, 240, 255, 0.25);
   font-family: 'Chakra Petch', sans-serif;
@@ -158,8 +158,8 @@ h1, h2, h3, h4, h5, h6, .cyber-brand-text {
   transition: all 0.25s ease;
 }
 
-.btn-cyber-add:hover {
-  background: linear-gradient(135deg, var(--omi-cyan), #0284c7);
+.btn-app-add:hover {
+  background: linear-gradient(135deg, var(--accent-cyan), #0284c7);
   color: #050a10 !important;
   border-color: #ffffff;
   box-shadow: 0 0 18px rgba(0, 240, 255, 0.65);
@@ -170,11 +170,11 @@ h1, h2, h3, h4, h5, h6, .cyber-brand-text {
    KARTY I KAFELKI INFORMACYJNE
    ========================================================================== */
 .card,
-.cyber-body .card {
-  background-color: var(--cyber-card) !important;
-  border: 1px solid var(--omi-border) !important;
+.app-body .card {
+  background-color: var(--app-card) !important;
+  border: 1px solid var(--app-border) !important;
   border-radius: 12px;
-  color: var(--cyber-text);
+  color: var(--app-text);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -182,31 +182,31 @@ h1, h2, h3, h4, h5, h6, .cyber-brand-text {
 .card:hover,
 .card-hover:hover {
   transform: translateY(-3px);
-  border-color: var(--omi-cyan) !important;
+  border-color: var(--accent-cyan) !important;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6), 0 0 15px rgba(0, 240, 255, 0.2) !important;
 }
 
 .card-header,
-.cyber-body .card-header {
-  background-color: var(--cyber-card-inner) !important;
-  border-bottom: 1px solid var(--omi-border) !important;
+.app-body .card-header {
+  background-color: var(--app-card-inner) !important;
+  border-bottom: 1px solid var(--app-border) !important;
   color: #ffffff !important;
 }
 
-.cyber-body .bg-white {
-  background-color: var(--cyber-card) !important;
+.app-body .bg-white {
+  background-color: var(--app-card) !important;
 }
 
-.cyber-body .text-dark {
+.app-body .text-dark {
   color: #ffffff !important;
 }
 
-.cyber-body .text-muted {
-  color: var(--cyber-text-muted) !important;
+.app-body .text-muted {
+  color: var(--app-text-muted) !important;
 }
 
-.cyber-body .text-secondary {
-  color: var(--cyber-text-dim) !important;
+.app-body .text-secondary {
+  color: var(--app-text-dim) !important;
 }
 
 /* Okrągłe ikony statystyk na pulpicie głównym */
@@ -224,40 +224,40 @@ h1, h2, h3, h4, h5, h6, .cyber-brand-text {
 
 .bg-primary.bg-opacity-10 {
   background-color: rgba(0, 240, 255, 0.12) !important;
-  color: var(--omi-cyan) !important;
+  color: var(--accent-cyan) !important;
   border: 1px solid rgba(0, 240, 255, 0.3);
 }
 
 .bg-warning.bg-opacity-10 {
   background-color: rgba(168, 85, 247, 0.15) !important;
-  color: var(--omi-purple) !important;
+  color: var(--accent-purple) !important;
   border: 1px solid rgba(168, 85, 247, 0.3);
 }
 
 .bg-success.bg-opacity-10 {
   background-color: rgba(34, 197, 94, 0.15) !important;
-  color: var(--omi-green-glow) !important;
+  color: var(--accent-green-bright) !important;
   border: 1px solid rgba(34, 197, 94, 0.3);
 }
 
 /* Wyróżniony kafelek: Urodziny wypadające dzisiaj */
-.cyber-body .border-danger {
-  border-color: var(--omi-red-cyber) !important;
+.app-body .border-danger {
+  border-color: var(--accent-red) !important;
 }
 
-.cyber-body .bg-danger.bg-opacity-10 {
+.app-body .bg-danger.bg-opacity-10 {
   background-color: rgba(255, 42, 109, 0.15) !important;
   border: 1px solid rgba(255, 42, 109, 0.4) !important;
 }
 
-.cyber-body .text-danger {
-  color: var(--omi-red-cyber) !important;
+.app-body .text-danger {
+  color: var(--accent-red) !important;
   text-shadow: 0 0 8px rgba(255, 42, 109, 0.4);
 }
 
 /* Odznaki i etykiety (wiek, dni do urodzin, statusy RSVP) */
-.badge-cyber-pill,
-.cyber-body .badge.bg-light {
+.badge-app-pill,
+.app-body .badge.bg-light {
   background-color: #0b131c !important;
   color: #38bdf8 !important; /* Wyrazisty błękit/cyjan */
   border: 1px solid #1e3a52 !important;
@@ -270,30 +270,30 @@ h1, h2, h3, h4, h5, h6, .cyber-brand-text {
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
 }
 
-.badge-cyber-pill:hover,
-.cyber-body .badge.bg-light:hover {
-  border-color: var(--omi-cyan) !important;
+.badge-app-pill:hover,
+.app-body .badge.bg-light:hover {
+  border-color: var(--accent-cyan) !important;
   color: #ffffff !important;
   box-shadow: 0 0 10px rgba(0, 240, 255, 0.4) !important;
 }
 
 .badge-birthday-today {
-  background: linear-gradient(135deg, var(--omi-red-cyber), #ff0055);
+  background: linear-gradient(135deg, var(--accent-red), #ff0055);
   color: #ffffff;
   font-family: 'Chakra Petch', sans-serif;
   letter-spacing: 1px;
   box-shadow: 0 0 10px rgba(255, 42, 109, 0.6);
-  animation: pulse-cyber 1.8s infinite;
+  animation: pulse-today 1.8s infinite;
 }
 
 .badge-birthday-soon {
-  background: linear-gradient(135deg, var(--omi-purple), var(--omi-purple-deep));
+  background: linear-gradient(135deg, var(--accent-purple), var(--accent-purple-deep));
   color: #ffffff;
   font-family: 'Chakra Petch', sans-serif;
   box-shadow: 0 0 8px rgba(168, 85, 247, 0.4);
 }
 
-@keyframes pulse-cyber {
+@keyframes pulse-today {
   0% { transform: scale(1); box-shadow: 0 0 6px rgba(255, 42, 109, 0.5); }
   50% { transform: scale(1.06); box-shadow: 0 0 18px rgba(255, 42, 109, 0.85); }
   100% { transform: scale(1); box-shadow: 0 0 6px rgba(255, 42, 109, 0.5); }
@@ -303,7 +303,7 @@ h1, h2, h3, h4, h5, h6, .cyber-brand-text {
    PRZYCISKI I KONTROLKI AKCJI
    ========================================================================== */
 .btn-primary {
-  background: linear-gradient(135deg, var(--omi-cyan), #0284c7) !important;
+  background: linear-gradient(135deg, var(--accent-cyan), #0284c7) !important;
   color: #050a10 !important;
   font-weight: 700 !important;
   border: none !important;
@@ -313,55 +313,55 @@ h1, h2, h3, h4, h5, h6, .cyber-brand-text {
 }
 
 .btn-primary:hover {
-  background: linear-gradient(135deg, #38bdf8, var(--omi-cyan)) !important;
+  background: linear-gradient(135deg, #38bdf8, var(--accent-cyan)) !important;
   box-shadow: 0 0 20px rgba(0, 240, 255, 0.65) !important;
   transform: translateY(-2px);
 }
 
 .btn-outline-secondary {
-  border-color: var(--omi-border-highlight) !important;
-  color: var(--cyber-text-muted) !important;
+  border-color: var(--app-border-highlight) !important;
+  color: var(--app-text-muted) !important;
 }
 
 .btn-outline-secondary:hover {
   background: rgba(0, 240, 255, 0.1) !important;
-  color: var(--omi-cyan) !important;
-  border-color: var(--omi-cyan) !important;
+  color: var(--accent-cyan) !important;
+  border-color: var(--accent-cyan) !important;
   box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
 }
 
 .btn-outline-primary {
-  border-color: var(--omi-cyan) !important;
-  color: var(--omi-cyan) !important;
+  border-color: var(--accent-cyan) !important;
+  color: var(--accent-cyan) !important;
 }
 
 .btn-outline-primary:hover {
-  background: var(--omi-cyan) !important;
+  background: var(--accent-cyan) !important;
   color: #050a10 !important;
-  box-shadow: 0 0 12px var(--omi-cyan-glow);
+  box-shadow: 0 0 12px var(--accent-cyan-glow);
 }
 
 .btn-outline-danger {
-  border-color: var(--omi-red-cyber) !important;
-  color: var(--omi-red-cyber) !important;
+  border-color: var(--accent-red) !important;
+  color: var(--accent-red) !important;
 }
 
 .btn-outline-danger:hover {
-  background: var(--omi-red-cyber) !important;
+  background: var(--accent-red) !important;
   color: #ffffff !important;
   box-shadow: 0 0 12px rgba(255, 42, 109, 0.5);
 }
 
-.cyber-body .btn-light {
-  background-color: var(--cyber-card-inner) !important;
-  color: var(--cyber-text-muted) !important;
-  border-color: var(--omi-border-highlight) !important;
+.app-body .btn-light {
+  background-color: var(--app-card-inner) !important;
+  color: var(--app-text-muted) !important;
+  border-color: var(--app-border-highlight) !important;
 }
 
-.cyber-body .btn-light:hover {
+.app-body .btn-light:hover {
   background-color: rgba(0, 240, 255, 0.1) !important;
-  color: var(--omi-cyan) !important;
-  border-color: var(--omi-cyan) !important;
+  color: var(--accent-cyan) !important;
+  border-color: var(--accent-cyan) !important;
 }
 
 /* ==========================================================================
@@ -369,8 +369,8 @@ h1, h2, h3, h4, h5, h6, .cyber-brand-text {
    ========================================================================== */
 .form-control,
 .form-select {
-  background-color: var(--cyber-card-inner) !important;
-  border: 1px solid var(--omi-border) !important;
+  background-color: var(--app-card-inner) !important;
+  border: 1px solid var(--app-border) !important;
   color: #ffffff !important;
   border-radius: 8px;
 }
@@ -378,40 +378,40 @@ h1, h2, h3, h4, h5, h6, .cyber-brand-text {
 .form-control:focus,
 .form-select:focus {
   background-color: #0d1520 !important;
-  border-color: var(--omi-cyan) !important;
+  border-color: var(--accent-cyan) !important;
   box-shadow: 0 0 12px rgba(0, 240, 255, 0.3) !important;
   color: #ffffff !important;
 }
 
 .form-control::placeholder {
-  color: var(--cyber-text-dim) !important;
+  color: var(--app-text-dim) !important;
 }
 
 .input-group-text {
-  background-color: var(--cyber-card-inner) !important;
-  border-color: var(--omi-border) !important;
-  color: var(--omi-cyan) !important;
+  background-color: var(--app-card-inner) !important;
+  border-color: var(--app-border) !important;
+  color: var(--accent-cyan) !important;
 }
 
 /* ==========================================================================
    TABELE I LISTY ZNAJOMYCH
    ========================================================================== */
 .table {
-  color: var(--cyber-text) !important;
-  border-color: var(--omi-border) !important;
+  color: var(--app-text) !important;
+  border-color: var(--app-border) !important;
 }
 
 .table th {
-  background-color: var(--cyber-card-inner) !important;
-  color: var(--omi-cyan) !important;
-  border-color: var(--omi-border) !important;
+  background-color: var(--app-card-inner) !important;
+  color: var(--accent-cyan) !important;
+  border-color: var(--app-border) !important;
   font-family: 'Chakra Petch', sans-serif;
   letter-spacing: 0.5px;
 }
 
 .table td {
   background-color: transparent !important;
-  border-color: var(--omi-border) !important;
+  border-color: var(--app-border) !important;
   vertical-align: middle;
 }
 
@@ -422,7 +422,7 @@ h1, h2, h3, h4, h5, h6, .cyber-brand-text {
 }
 
 .table td .small i {
-  color: var(--omi-cyan) !important;
+  color: var(--accent-cyan) !important;
 }
 
 .table-hover tbody tr:hover td {
@@ -431,40 +431,40 @@ h1, h2, h3, h4, h5, h6, .cyber-brand-text {
 
 /* Grupa listowa (np. ostatnio dodani) */
 .list-group-item {
-  background-color: var(--cyber-card) !important;
-  border-color: var(--omi-border) !important;
-  color: var(--cyber-text) !important;
+  background-color: var(--app-card) !important;
+  border-color: var(--app-border) !important;
+  color: var(--app-text) !important;
 }
 
 .list-group-item:hover {
-  background-color: var(--cyber-card-hover) !important;
+  background-color: var(--app-card-hover) !important;
 }
 
 /* ==========================================================================
    SIATKA KALENDARZA URODZIN (WIDOK MIESIĄCA)
    ========================================================================== */
 .calendar-table th {
-  background-color: var(--cyber-card-inner) !important;
-  color: var(--omi-cyan) !important;
+  background-color: var(--app-card-inner) !important;
+  color: var(--accent-cyan) !important;
   text-align: center;
   font-weight: 700;
   padding: 12px 6px;
-  border-color: var(--omi-border) !important;
+  border-color: var(--app-border) !important;
 }
 
 .calendar-cell {
   height: 110px;
   vertical-align: top;
-  border: 1px solid var(--omi-border) !important;
+  border: 1px solid var(--app-border) !important;
   padding: 6px;
   position: relative;
-  background-color: var(--cyber-card) !important;
+  background-color: var(--app-card) !important;
   transition: all 0.2s ease;
 }
 
 .calendar-cell:hover {
-  background-color: var(--cyber-card-hover) !important;
-  border-color: var(--omi-cyan) !important;
+  background-color: var(--app-card-hover) !important;
+  border-color: var(--accent-cyan) !important;
   box-shadow: inset 0 0 12px rgba(0, 240, 255, 0.1);
 }
 
@@ -475,21 +475,21 @@ h1, h2, h3, h4, h5, h6, .cyber-brand-text {
 
 .calendar-cell.is-today {
   background-color: rgba(0, 240, 255, 0.08) !important;
-  border: 2px solid var(--omi-cyan) !important;
+  border: 2px solid var(--accent-cyan) !important;
   box-shadow: 0 0 10px rgba(0, 240, 255, 0.25);
 }
 
 .calendar-day-number {
   font-size: 0.85rem;
   font-weight: 700;
-  color: var(--cyber-text-muted);
+  color: var(--app-text-muted);
   font-family: 'Chakra Petch', sans-serif;
   margin-bottom: 4px;
 }
 
 .calendar-cell.is-today .calendar-day-number {
-  color: var(--omi-cyan) !important;
-  text-shadow: 0 0 6px var(--omi-cyan-glow);
+  color: var(--accent-cyan) !important;
+  text-shadow: 0 0 6px var(--accent-cyan-glow);
 }
 
 .calendar-event-tag {
@@ -504,38 +504,38 @@ h1, h2, h3, h4, h5, h6, .cyber-brand-text {
   text-overflow: ellipsis;
   background: rgba(168, 85, 247, 0.2);
   color: #ffffff !important;
-  border-left: 3px solid var(--omi-purple);
+  border-left: 3px solid var(--accent-purple);
   transition: all 0.15s ease;
 }
 
 .calendar-event-tag:hover {
-  background: var(--omi-purple);
-  box-shadow: 0 0 8px var(--omi-purple-glow);
+  background: var(--accent-purple);
+  box-shadow: 0 0 8px var(--accent-purple-glow);
   transform: translateX(2px);
 }
 
 .calendar-party-tag {
   background: rgba(0, 240, 255, 0.18) !important;
   color: #ffffff !important;
-  border-left: 3px solid var(--omi-cyan) !important;
+  border-left: 3px solid var(--accent-cyan) !important;
 }
 
 .calendar-party-tag:hover {
-  background: var(--omi-cyan) !important;
+  background: var(--accent-cyan) !important;
   color: #050a10 !important;
-  box-shadow: 0 0 10px var(--omi-cyan-glow) !important;
+  box-shadow: 0 0 10px var(--accent-cyan-glow) !important;
   transform: translateX(2px);
 }
 
 .hover-cyan:hover {
-  color: var(--omi-cyan) !important;
-  text-shadow: 0 0 8px var(--omi-cyan-glow);
+  color: var(--accent-cyan) !important;
+  text-shadow: 0 0 8px var(--accent-cyan-glow);
 }
 
 /* Zakładki miesięcy w kalendarzu (Pills) */
 .nav-pills .nav-link {
-  color: var(--cyber-text-muted) !important;
-  border: 1px solid var(--omi-border);
+  color: var(--app-text-muted) !important;
+  border: 1px solid var(--app-border);
   font-family: 'Chakra Petch', sans-serif;
   margin: 0 4px;
   border-radius: 6px;
@@ -543,34 +543,34 @@ h1, h2, h3, h4, h5, h6, .cyber-brand-text {
 }
 
 .nav-pills .nav-link:hover {
-  color: var(--omi-cyan) !important;
-  border-color: var(--omi-cyan);
+  color: var(--accent-cyan) !important;
+  border-color: var(--accent-cyan);
 }
 
 .nav-pills .nav-link.active {
-  background: linear-gradient(135deg, var(--omi-green-accent), var(--omi-green)) !important;
+  background: linear-gradient(135deg, var(--accent-green-light), var(--accent-green)) !important;
   color: #ffffff !important;
-  border-color: var(--omi-cyan) !important;
+  border-color: var(--accent-cyan) !important;
   box-shadow: 0 0 12px rgba(0, 240, 255, 0.3);
 }
 
 /* ==========================================================================
    STOPKA STRONY (FOOTER)
    ========================================================================== */
-.cyber-footer {
+.app-footer {
   background: rgba(12, 19, 28, 0.95);
-  border-top: 1px solid var(--omi-border);
+  border-top: 1px solid var(--app-border);
 }
 
-.text-cyber-muted {
-  color: var(--cyber-text-muted);
+.text-footer-muted {
+  color: var(--app-text-muted);
 }
 
-.text-cyber-dim {
-  color: var(--cyber-text-dim);
+.text-footer-dim {
+  color: var(--app-text-dim);
 }
 
-.text-cyber-glow {
+.text-footer-title {
   color: #ffffff;
   font-family: 'Chakra Petch', sans-serif;
   letter-spacing: 0.5px;

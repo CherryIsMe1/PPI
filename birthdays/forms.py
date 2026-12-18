@@ -30,7 +30,7 @@ class EventForm(forms.ModelForm):
             }),
             'location': forms.TextInput(attrs={
                 'class': 'form-control',
-                'placeholder': 'np. Klub Cyber / Działka / Mieszkanie'
+                'placeholder': 'np. Klub Centrum / Działka / Mieszkanie'
             }),
             'description': forms.Textarea(attrs={
                 'class': 'form-control',
@@ -194,7 +194,7 @@ class RegisterForm(UserCreationForm):
         # Ustawiamy klasę Bootstrap dla wszystkich pól formularza
         self.fields['username'].widget.attrs.update({
             'class': 'form-control',
-            'placeholder': 'np. netrunner99'
+            'placeholder': 'np. jan_kowalski'
         })
         if 'password' in self.fields:
             self.fields['password'].widget.attrs.update({'class': 'form-control'})

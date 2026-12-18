@@ -46,7 +46,7 @@ class BirthdayAndEventTests(TestCase):
             friend=self.friend,
             event_type='birthday',
             date=date.today() + timedelta(days=5),
-            location='Klub Cyber',
+            location='Klub Centrum',
             budget=150.00,
             is_public=True
         )
@@ -74,7 +74,7 @@ class BirthdayAndEventTests(TestCase):
         response = self.client.get(reverse('birthdays:event_list'))
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, '20. urodziny Kasi')
-        self.assertContains(response, 'Klub Cyber')
+        self.assertContains(response, 'Klub Centrum')
 
     def test_event_crud_flow(self):
         """Test tworzenia i usuwania wydarzenia"""

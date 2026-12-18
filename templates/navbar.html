@@ -1,8 +1,8 @@
-<nav class="navbar navbar-expand-lg navbar-dark cyber-navbar sticky-top">
+<nav class="navbar navbar-expand-lg navbar-dark app-navbar sticky-top">
   <div class="container">
     <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="{% url 'birthdays:dashboard' %}">
-      <i class="bi bi-emoji-wink-fill omi-brand-icon fs-3"></i>
-      <span class="cyber-brand-text">Urodzinki<span class="omi-cyan-text">App</span></span>
+      <i class="bi bi-emoji-wink-fill brand-icon fs-3"></i>
+      <span class="brand-text">Urodzinki<span class="text-accent-cyan">App</span></span>
     </a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Przełącz nawigację">
       <span class="navbar-toggler-icon"></span>
@@ -42,12 +42,12 @@
             <span>Panel admina</span>
           </a>
           {% endif %}
-          <a href="{% url 'birthdays:friend_create' %}" class="btn btn-cyber-add fw-bold shadow-sm btn-sm px-3 gap-1">
+          <a href="{% url 'birthdays:friend_create' %}" class="btn btn-app-add fw-bold shadow-sm btn-sm px-3 gap-1">
             <i class="bi bi-person-plus-fill"></i>
             <span>Dodaj znajomego</span>
           </a>
           <a href="{% url 'birthdays:profile' %}" class="btn btn-outline-secondary btn-sm px-3 gap-2 {% if request.resolver_match.url_name == 'profile' %}active border-info{% endif %}" title="Mój profil">
-            <i class="bi bi-person-circle omi-cyan-text"></i>
+            <i class="bi bi-person-circle text-accent-cyan"></i>
             <span class="fw-semibold">{{ request.user.username }}</span>
           </a>
           <a href="{% url 'birthdays:logout' %}" class="btn btn-outline-danger btn-sm px-3" title="Wyloguj się">
@@ -58,7 +58,7 @@
             <i class="bi bi-box-arrow-in-right"></i>
             <span>Zaloguj się</span>
           </a>
-          <a href="{% url 'birthdays:register' %}" class="btn btn-cyber-add btn-sm px-3 fw-bold gap-1">
+          <a href="{% url 'birthdays:register' %}" class="btn btn-app-add btn-sm px-3 fw-bold gap-1">
             <i class="bi bi-person-plus-fill"></i>
             <span>Zarejestruj się</span>
           </a>

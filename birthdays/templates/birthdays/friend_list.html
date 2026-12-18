@@ -5,7 +5,7 @@
 {% block content %}
 <div class="mb-4">
   <h1 class="h3 fw-bold text-dark mb-1">Twoi Znajomi</h1>
-  <p class="text-muted mb-0">Łącznie zapisanych osób: <strong class="omi-cyan-text">{{ total_count }}</strong></p>
+  <p class="text-muted mb-0">Łącznie zapisanych osób: <strong class="text-accent-cyan">{{ total_count }}</strong></p>
 </div>
 
 <!-- Filtry i wyszukiwarka -->
@@ -59,7 +59,7 @@
             <div class="text-muted"><i class="bi bi-calendar-event me-1"></i>{{ friend.birth_date|date:"d F Y" }}</div>
           </td>
           <td>
-            <span class="badge badge-cyber-pill">
+            <span class="badge badge-app-pill">
               {{ friend.current_age }} lat (wkrótce {{ friend.upcoming_age }})
             </span>
           </td>

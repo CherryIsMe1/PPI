@@ -9,7 +9,7 @@
     <p class="text-muted mb-0">Planuj urodziny, przyjęcia niespodzianki, zrzutki na prezenty i spotkania.</p>
   </div>
   <div>
-    <a href="{% url 'birthdays:event_create' %}" class="btn btn-cyber-add fw-bold shadow-sm px-3 py-2">
+    <a href="{% url 'birthdays:event_create' %}" class="btn btn-app-add fw-bold shadow-sm px-3 py-2">
       <i class="bi bi-calendar-plus-fill me-1"></i> Zaplanuj wydarzenie
     </a>
   </div>
@@ -67,7 +67,7 @@
       <div class="col-md-5">
         <div class="input-group">
           <span class="input-group-text bg-transparent border-end-0 text-muted">
-            <i class="bi bi-search omi-cyan-text"></i>
+            <i class="bi bi-search text-accent-cyan"></i>
           </span>
           <input type="text" name="q" value="{{ query }}" class="form-control border-start-0" placeholder="Szukaj po nazwie, miejscu, opisie, solenizancie...">
         </div>
@@ -111,7 +111,7 @@
       <div class="card-body p-4 d-flex flex-column">
         <!-- Górna belka karty: typ i odliczanie -->
         <div class="d-flex justify-content-between align-items-start mb-3 gap-2">
-          <span class="badge badge-cyber-pill">
+          <span class="badge badge-app-pill">
             {{ event.get_event_type_display }}
           </span>
 
@@ -137,7 +137,7 @@
 
         <!-- Data i godzina -->
         <div class="small text-muted mb-2 d-flex align-items-center gap-2">
-          <i class="bi bi-calendar-event omi-cyan-text"></i>
+          <i class="bi bi-calendar-event text-accent-cyan"></i>
           <span>{{ event.date|date:"l, d F Y" }}</span>
           {% if event.time %}
             <span>&bull; {{ event.time|time:"H:i" }}</span>
@@ -147,7 +147,7 @@
         <!-- Lokalizacja -->
         {% if event.location %}
         <div class="small text-muted mb-2 d-flex align-items-center gap-2">
-          <i class="bi bi-geo-alt-fill omi-purple-text"></i>
+          <i class="bi bi-geo-alt-fill text-accent-purple"></i>
           <span class="text-truncate">{{ event.location }}</span>
         </div>
         {% endif %}
@@ -156,7 +156,7 @@
         {% if event.friend %}
         <div class="small p-2 rounded-2 my-2" style="background: rgba(168, 85, 247, 0.1); border: 1px solid rgba(168, 85, 247, 0.25);">
           <span class="text-muted">Solenizant:</span>
-          <strong class="omi-purple-text ms-1">{{ event.friend.first_name }} {{ event.friend.last_name }}</strong>
+          <strong class="text-accent-purple ms-1">{{ event.friend.first_name }} {{ event.friend.last_name }}</strong>
         </div>
         {% endif %}
 
@@ -174,10 +174,10 @@
           <div class="small">
             {% if event.budget %}
               <span class="text-muted">Budżet:</span>
-              <strong class="omi-cyan-text">{{ event.budget }} zł</strong>
+              <strong class="text-accent-cyan">{{ event.budget }} zł</strong>
             {% endif %}
             <span class="text-muted ms-2" title="Liczba zadeklarowanych uczestników">
-              <i class="bi bi-people omi-purple-text"></i> {{ event.participants.count }}
+              <i class="bi bi-people text-accent-purple"></i> {{ event.participants.count }}
             </span>
           </div>
           <div class="btn-group btn-group-sm">
@@ -202,7 +202,7 @@
 {% else %}
 <div class="card border-0 shadow-sm p-5 text-center">
   <div class="card-body">
-    <div class="omi-cyan-text mb-3" style="font-size: 3.5rem;">
+    <div class="text-accent-cyan mb-3" style="font-size: 3.5rem;">
       <i class="bi bi-calendar-x"></i>
     </div>
     <h2 class="h4 fw-bold text-white mb-2">Brak zaplanowanych wydarzeń</h2>
@@ -213,7 +213,7 @@
         Nie masz jeszcze żadnych nadchodzących imprez. Zaplanuj pierwsze przyjęcie urodzinowe lub wypad ze znajomymi!
       {% endif %}
     </p>
-    <a href="{% url 'birthdays:event_create' %}" class="btn btn-cyber-add fw-bold px-4 py-2">
+    <a href="{% url 'birthdays:event_create' %}" class="btn btn-app-add fw-bold px-4 py-2">
       <i class="bi bi-plus-circle me-1"></i> Zaplanuj pierwsze wydarzenie
     </a>
   </div>
