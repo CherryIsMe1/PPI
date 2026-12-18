@@ -1,0 +1,1 @@
+# Pakiet poleceń zarządzających Django

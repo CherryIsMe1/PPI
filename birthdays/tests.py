@@ -1,4 +1,6 @@
 from datetime import date, timedelta
+from django.core import mail
+from django.core.management import call_command
 from django.test import TestCase, Client
 from django.urls import reverse
 from django.contrib.auth.models import User
@@ -10,13 +12,23 @@ from .models import (
     EventPoll,
     PollOption,
     PollVote,
+    ReminderSettings,
+    ReminderLog,
 )
 
 
 class BirthdayAndEventTests(TestCase):
     def setUp(self):
-        self.user = User.objects.create_user(username='testuser', password='password123')
-        self.other_user = User.objects.create_user(username='guestuser', password='password123')
+        self.user = User.objects.create_user(
+            username='testuser',
+            password='password123',
+            email='testuser@example.com'
+        )
+        self.other_user = User.objects.create_user(
+            username='guestuser',
+            password='password123',
+            email='guestuser@example.com'
+        )
         self.client = Client()
 
         today = date.today()
@@ -118,3 +130,31 @@ class BirthdayAndEventTests(TestCase):
         self.assertEqual(opt2.votes_count, 1)
         self.assertEqual(opt1.votes_count, 0)
         self.assertEqual(opt2.percentage(), 100)
+
+    def test_send_reminder_now(self):
+        """Etap 6: Test natychmiastowej wysyłki przypomnienia e-mail i zapisu w historii"""
+        self.client.login(username='testuser', password='password123')
+        res = self.client.post(reverse('birthdays:send_reminder_now'))
+        self.assertEqual(res.status_code, 302)
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertIn('Kasia Kowalska', mail.outbox[0].body)
+        self.assertIn('20. urodziny Kasi', mail.outbox[0].body)
+        self.assertEqual(ReminderLog.objects.filter(user=self.user).count(), 1)
+
+    def test_send_reminders_command(self):
+        """Etap 6: Test polecenia manage.py send_reminders"""
+        ReminderSettings.objects.create(user=self.user, email_enabled=True, days_before=7)
+        call_command('send_reminders')
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertEqual(mail.outbox[0].to, ['testuser@example.com'])
+
+    def test_export_ics_calendar(self):
+        """Etap 6: Test eksportu kalendarza do formatu .ics (iCalendar)"""
+        self.client.login(username='testuser', password='password123')
+        res = self.client.get(reverse('birthdays:export_ics'))
+        self.assertEqual(res.status_code, 200)
+        self.assertIn('text/calendar', res['Content-Type'])
+        content = res.content.decode('utf-8')
+        self.assertIn('BEGIN:VCALENDAR', content)
+        self.assertIn('Kasia Kowalska', content)
+        self.assertIn('20. urodziny Kasi', content)

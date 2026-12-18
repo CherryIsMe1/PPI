@@ -30,4 +30,9 @@ urlpatterns = [
     path('events/<int:pk>/comment/<int:comment_pk>/delete/', views.event_comment_delete, name='event_comment_delete'),
     path('events/<int:pk>/poll/add/', views.event_poll_create, name='event_poll_create'),
     path('events/<int:pk>/poll/<int:poll_pk>/vote/', views.event_poll_vote, name='event_poll_vote'),
+
+    # Etap 6: Przypomnienia mailowe i eksport kalendarza (.ics)
+    path('profile/reminders/save/', views.reminder_settings_update, name='reminder_settings_update'),
+    path('profile/reminders/send-now/', views.send_reminder_now, name='send_reminder_now'),
+    path('calendar/export.ics', views.export_ics, name='export_ics'),
 ]

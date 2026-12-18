@@ -311,6 +311,74 @@ class PollVote(models.Model):
         return f"{self.user.username} -> {self.option.text}"
 
 
+# ==============================================================================
+# MODELE ETAPU 6: PRZYPOMNIENIA MAILOWE I POWIADOMIENIA
+# ==============================================================================
+
+class ReminderSettings(models.Model):
+    DAYS_BEFORE_CHOICES = [
+        (1, '1 dzień przed'),
+        (3, '3 dni przed'),
+        (7, '7 dni przed'),
+        (14, '14 dni przed'),
+        (30, '30 dni przed'),
+    ]
+
+    user = models.OneToOneField(
+        User,
+        on_delete=models.CASCADE,
+        related_name='reminder_settings',
+        verbose_name="Użytkownik"
+    )
+    email_enabled = models.BooleanField(
+        default=True,
+        verbose_name="Włącz przypomnienia e-mail"
+    )
+    days_before = models.PositiveIntegerField(
+        choices=DAYS_BEFORE_CHOICES,
+        default=7,
+        verbose_name="Wyprzedzenie powiadomień"
+    )
+    include_events = models.BooleanField(
+        default=True,
+        verbose_name="Dołączaj nadchodzące wydarzenia"
+    )
+    last_sent_at = models.DateTimeField(
+        null=True,
+        blank=True,
+        verbose_name="Ostatnia wysyłka"
+    )
+
+    class Meta:
+        verbose_name = "Ustawienia przypomnień"
+        verbose_name_plural = "Ustawienia przypomnień"
+
+    def __str__(self):
+        status = "włączone" if self.email_enabled else "wyłączone"
+        return f"Przypomnienia {self.user.username} ({status}, {self.days_before} dni)"
+
+
+class ReminderLog(models.Model):
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='reminder_logs',
+        verbose_name="Użytkownik"
+    )
+    recipient_email = models.EmailField(verbose_name="Adres odbiorcy")
+    subject = models.CharField(max_length=255, verbose_name="Temat wiadomości")
+    body = models.TextField(verbose_name="Treść powiadomienia")
+    sent_at = models.DateTimeField(auto_now_add=True, verbose_name="Data wysłania")
+
+    class Meta:
+        verbose_name = "Historia przypomnienia"
+        verbose_name_plural = "Historia przypomnień"
+        ordering = ['-sent_at']
+
+    def __str__(self):
+        return f"{self.subject} -> {self.recipient_email} ({self.sent_at.strftime('%d.%m.%Y %H:%M')})"
+
+
 # Aliasy polskich nazw dla kompatybilności z nazewnictwem prowadzącej
 Wydarzenie = Event
 Znajomy = Friend

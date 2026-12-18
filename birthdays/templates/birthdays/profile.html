@@ -52,6 +52,11 @@
               <div class="col-6 text-end">
                 <span class="badge badge-cyber-pill px-2 py-1">{{ friends_count }}</span>
               </div>
+
+              <div class="col-6 text-muted">Twoje wydarzenia:</div>
+              <div class="col-6 text-end">
+                <span class="badge badge-cyber-pill px-2 py-1">{{ events_count }}</span>
+              </div>
             </div>
 
             <div class="mt-4 pt-2 border-top border-secondary border-opacity-25 d-flex flex-column gap-2">
@@ -118,6 +123,83 @@
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+
+        <!-- Karta ustawień przypomnień mailowych (Etap 6) -->
+        <div class="card border-0 shadow-sm p-4 mt-4">
+          <div class="card-body">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <div>
+                <h2 class="h5 fw-bold text-white mb-1">
+                  <i class="bi bi-envelope-paper-fill me-2 omi-cyan-text"></i>Przypomnienia e-mail
+                </h2>
+                <p class="text-muted small mb-0">Konfiguracja powiadomień o zbliżających się urodzinach i wydarzeniach.</p>
+              </div>
+              <form method="post" action="{% url 'birthdays:send_reminder_now' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline-primary btn-sm fw-bold">
+                  <i class="bi bi-send-fill me-1"></i> Wyślij przypomnienie teraz
+                </button>
+              </form>
+            </div>
+
+            <form method="post" action="{% url 'birthdays:reminder_settings_update' %}" class="mb-4">
+              {% csrf_token %}
+              <div class="row g-3 align-items-center">
+                <div class="col-md-6">
+                  <div class="form-check form-switch">
+                    {{ reminder_form.email_enabled }}
+                    <label class="form-check-label text-light" for="{{ reminder_form.email_enabled.id_for_label }}">
+                      {{ reminder_form.email_enabled.label }}
+                    </label>
+                  </div>
+                  <div class="form-check form-switch mt-2">
+                    {{ reminder_form.include_events }}
+                    <label class="form-check-label text-light" for="{{ reminder_form.include_events.id_for_label }}">
+                      {{ reminder_form.include_events.label }}
+                    </label>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <label for="{{ reminder_form.days_before.id_for_label }}" class="form-label small text-muted">
+                    {{ reminder_form.days_before.label }}
+                  </label>
+                  {{ reminder_form.days_before }}
+                </div>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top border-secondary border-opacity-25">
+                <span class="small text-muted">
+                  Ostatnia wysyłka:
+                  <strong class="text-white">
+                    {% if reminder_settings.last_sent_at %}{{ reminder_settings.last_sent_at|date:"d.m.Y H:i" }}{% else %}Brak{% endif %}
+                  </strong>
+                </span>
+                <button type="submit" class="btn btn-primary btn-sm px-3 fw-bold">
+                  <i class="bi bi-check2-circle me-1"></i> Zapisz ustawienia
+                </button>
+              </div>
+            </form>
+
+            <!-- Historia wysłanych powiadomień -->
+            <h3 class="h6 fw-bold text-white mb-2">
+              <i class="bi bi-clock-history me-1 omi-purple-text"></i>Ostatnio wysłane powiadomienia
+            </h3>
+            {% if reminder_logs %}
+              <div class="list-group list-group-flush rounded-3 overflow-hidden">
+                {% for log in reminder_logs %}
+                <div class="list-group-item py-2 px-3">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <strong class="small text-white">{{ log.subject }}</strong>
+                    <span class="small text-muted">{{ log.sent_at|date:"d.m.Y H:i" }}</span>
+                  </div>
+                  <div class="small text-muted">Odbiorca: {{ log.recipient_email }}</div>
+                </div>
+                {% endfor %}
+              </div>
+            {% else %}
+              <p class="text-muted small fst-italic mb-0">Brak wysłanych przypomnień. Kliknij „Wyślij przypomnienie teraz”, aby przetestować wysyłkę.</p>
+            {% endif %}
           </div>
         </div>
       </div>

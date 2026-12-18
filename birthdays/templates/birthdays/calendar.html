@@ -8,18 +8,23 @@
     <h1 class="h3 fw-bold text-dark mb-1">Kalendarz Urodzin</h1>
     <p class="text-muted mb-0">Przeglądaj solenizantów w układzie miesięcznym oraz rocznym.</p>
   </div>
-  <ul class="nav nav-pills" id="calendarTab" role="tablist">
-    <li class="nav-item" role="presentation">
-      <button class="nav-link active" id="month-tab" data-bs-toggle="pill" data-bs-target="#month-view" type="button" role="tab">
-        <i class="bi bi-calendar3 me-1"></i> Układ miesięczny
-      </button>
-    </li>
-    <li class="nav-item" role="presentation">
-      <button class="nav-link" id="year-tab" data-bs-toggle="pill" data-bs-target="#year-view" type="button" role="tab">
-        <i class="bi bi-grid-3x3-gap me-1"></i> Przegląd roczny
-      </button>
-    </li>
-  </ul>
+  <div class="d-flex flex-wrap align-items-center gap-2">
+    <ul class="nav nav-pills" id="calendarTab" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="month-tab" data-bs-toggle="pill" data-bs-target="#month-view" type="button" role="tab">
+          <i class="bi bi-calendar3 me-1"></i> Układ miesięczny
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="year-tab" data-bs-toggle="pill" data-bs-target="#year-view" type="button" role="tab">
+          <i class="bi bi-grid-3x3-gap me-1"></i> Przegląd roczny
+        </button>
+      </li>
+    </ul>
+    <a href="{% url 'birthdays:export_ics' %}" class="btn btn-outline-primary btn-sm px-3 fw-bold" title="Pobierz kalendarz do Google Calendar / Outlook / Apple">
+      <i class="bi bi-download me-1"></i> Eksportuj (.ics)
+    </a>
+  </div>
 </div>
 
 <div class="tab-content" id="calendarTabContent">

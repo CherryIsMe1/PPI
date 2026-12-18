@@ -7,6 +7,8 @@ from .models import (
     EventPoll,
     PollOption,
     PollVote,
+    ReminderSettings,
+    ReminderLog,
 )
 
 # Personalizacja panelu administracyjnego na język polski
@@ -111,6 +113,20 @@ class PollVoteAdmin(admin.ModelAdmin):
     list_display = ('poll', 'option', 'user', 'created_at')
     list_filter = ('created_at',)
     search_fields = ('poll__question', 'option__text', 'user__username')
+
+
+@admin.register(ReminderSettings)
+class ReminderSettingsAdmin(admin.ModelAdmin):
+    list_display = ('user', 'email_enabled', 'days_before', 'include_events', 'last_sent_at')
+    list_filter = ('email_enabled', 'days_before', 'include_events')
+    search_fields = ('user__username', 'user__email')
+
+
+@admin.register(ReminderLog)
+class ReminderLogAdmin(admin.ModelAdmin):
+    list_display = ('user', 'recipient_email', 'subject', 'sent_at')
+    list_filter = ('sent_at',)
+    search_fields = ('user__username', 'recipient_email', 'subject', 'body')
 
 
 

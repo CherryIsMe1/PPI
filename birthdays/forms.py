@@ -1,7 +1,7 @@
 from django import forms
 from django.contrib.auth.models import User
 from django.contrib.auth.forms import UserCreationForm
-from .models import Friend, Event, EventComment, EventPoll, PollOption
+from .models import Friend, Event, EventComment, EventPoll, PollOption, ReminderSettings
 
 
 # Formularz tworzenia i edycji wydarzenia (pola z widgetami Bootstrap)
@@ -218,5 +218,22 @@ class UserProfileUpdateForm(forms.ModelForm):
             'first_name': 'Imię',
             'last_name': 'Nazwisko',
             'email': 'Adres e-mail',
+        }
+
+
+# Formularz ustawień przypomnień mailowych (Etap 6)
+class ReminderSettingsForm(forms.ModelForm):
+    class Meta:
+        model = ReminderSettings
+        fields = ['email_enabled', 'days_before', 'include_events']
+        widgets = {
+            'email_enabled': forms.CheckboxInput(attrs={'class': 'form-check-input'}),
+            'days_before': forms.Select(attrs={'class': 'form-select'}),
+            'include_events': forms.CheckboxInput(attrs={'class': 'form-check-input'}),
+        }
+        labels = {
+            'email_enabled': 'Wysyłaj automatyczne przypomnienia na e-mail',
+            'days_before': 'Przypomnij z wyprzedzeniem',
+            'include_events': 'Uwzględniaj także nadchodzące wydarzenia',
         }
 

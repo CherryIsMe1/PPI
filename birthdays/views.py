@@ -1,6 +1,7 @@
 import calendar
 from datetime import date
 from django.shortcuts import render, redirect, get_object_or_404
+from django.http import HttpResponse
 from django.contrib import messages
 from django.contrib.auth import login, logout, authenticate
 from django.contrib.auth.decorators import login_required
@@ -14,6 +15,8 @@ from .models import (
     EventPoll,
     PollOption,
     PollVote,
+    ReminderSettings,
+    ReminderLog,
 )
 from .forms import (
     FriendForm,
@@ -22,7 +25,9 @@ from .forms import (
     EventForm,
     CommentForm,
     PollCreateForm,
+    ReminderSettingsForm,
 )
+from .utils import send_user_reminder, generate_ics_calendar
 
 
 # ==============================================================================
@@ -89,7 +94,9 @@ def logout_view(request):
 
 @login_required
 def profile_view(request):
-    """Profil zalogowanego użytkownika oraz edycja jego danych"""
+    """Profil zalogowanego użytkownika, edycja danych oraz ustawienia przypomnień"""
+    reminder_settings, _ = ReminderSettings.objects.get_or_create(user=request.user)
+
     if request.method == 'POST':
         # Aktualizacja imienia, nazwiska i adresu email
         form = UserProfileUpdateForm(request.POST, instance=request.user)
@@ -101,15 +108,64 @@ def profile_view(request):
         # Wypełniamy formularz aktualnymi danymi z bazy
         form = UserProfileUpdateForm(instance=request.user)
 
-    # Liczba kontaktów dodanych przez tego użytkownika
+    reminder_form = ReminderSettingsForm(instance=reminder_settings)
+    reminder_logs = ReminderLog.objects.filter(user=request.user)[:5]
     user_friends_count = Friend.objects.filter(user=request.user).count()
+    user_events_count = Event.objects.filter(user=request.user).count()
 
     context = {
         'form': form,
+        'reminder_form': reminder_form,
+        'reminder_settings': reminder_settings,
+        'reminder_logs': reminder_logs,
         'friends_count': user_friends_count,
+        'events_count': user_events_count,
         'user': request.user,
     }
     return render(request, 'birthdays/profile.html', context)
+
+
+@login_required
+def reminder_settings_update(request):
+    """Zapis ustawień przypomnień e-mail zalogowanego użytkownika"""
+    reminder_settings, _ = ReminderSettings.objects.get_or_create(user=request.user)
+    if request.method == 'POST':
+        form = ReminderSettingsForm(request.POST, instance=reminder_settings)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Zapisano ustawienia przypomnień e-mail!')
+    return redirect('birthdays:profile')
+
+
+@login_required
+def send_reminder_now(request):
+    """Natychmiastowa wysyłka przypomnienia e-mail dla zalogowanego użytkownika"""
+    if request.method == 'POST':
+        reminder_settings, _ = ReminderSettings.objects.get_or_create(user=request.user)
+        ok, msg = send_user_reminder(
+            user=request.user,
+            days_before=reminder_settings.days_before,
+            include_events=reminder_settings.include_events,
+            force=True,
+        )
+        if ok:
+            messages.success(request, msg)
+        else:
+            messages.warning(request, msg)
+    return redirect('birthdays:profile')
+
+
+@login_required
+def export_ics(request):
+    """Eksport urodzin znajomych oraz nadchodzących wydarzeń do pliku .ics (iCalendar)"""
+    friends = Friend.objects.filter(user=request.user)
+    events = Event.objects.filter(
+        Q(user=request.user) | Q(participants__user=request.user, participants__status='going')
+    ).distinct()
+    ics_content = generate_ics_calendar(friends, events)
+    response = HttpResponse(ics_content, content_type='text/calendar; charset=utf-8')
+    response['Content-Disposition'] = 'attachment; filename="urodzinki_kalendarz.ics"'
+    return response
 
 
 # ==============================================================================
